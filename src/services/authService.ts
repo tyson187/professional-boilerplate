@@ -50,6 +50,7 @@ export class AuthService {
                 name: true,
                 password: true,
                 isActive: true,
+                isVerified: true,
             },
         });
 
@@ -67,7 +68,16 @@ export class AuthService {
         }
 
 
-        // 3. Compare passwords with bcrypt
+        // 3. Check if email is verified
+        if (!user.isVerified) {
+            logger.warn('Login attempt for unverified account', { email });
+            throw new UnauthorizedError(
+                'Please verify your email address before logging in. Check your inbox for the verification link.'
+            );
+        }
+
+
+        // 4. Compare passwords with bcrypt
         const isPasswordValid = await bcrypt.compare(password, user.password);
 
 
@@ -77,7 +87,7 @@ export class AuthService {
         }
 
 
-        // 4. Generate JWT token
+        // 5. Generate JWT token
         const tokenPayload: TokenPayload = {
             userId: user.id,
             email: user.email,
@@ -92,7 +102,7 @@ export class AuthService {
         logger.info('User logged in successfully', { userId: user.id, email });
 
 
-        // 5. Return token and user data (without password)
+        // 6. Return token and user data (without password)
         return {
             token,
             user: {
