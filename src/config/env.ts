@@ -61,7 +61,7 @@ export const config = {
         ssl: env.DB_SSL,  // Add SSL support
     },
 
-    frontendUrl: env.FRONTEND_URL,
+    frontendUrl: String(env.FRONTEND_URL).replace(/\/$/, ''),
 
     jwt: {
         secret: env.JWT_SECRET,
