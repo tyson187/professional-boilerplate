@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { UserController } from '../controllers/userController';
 import { validate } from '../middleware/validate';
 import { authMiddleware } from '../middleware/auth';
+import { adminMiddleware } from '../middleware/admin';
 import {
     createUserSchema,
     updateUserSchema,
@@ -12,8 +13,8 @@ import { asyncHandler } from '../utils/asyncHandler';
 
 export const userRoutes = Router();
 
-// All /api/users routes require a valid Bearer token
-userRoutes.use(authMiddleware);
+// All /api/users routes require a valid Bearer token and admin access
+userRoutes.use(authMiddleware, adminMiddleware);
 
 userRoutes.get(
     '/',

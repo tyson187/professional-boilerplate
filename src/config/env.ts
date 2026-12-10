@@ -8,24 +8,35 @@ const envSchema = Joi.object({
         .valid('development', 'production', 'test')
         .default('development'),
     PORT: Joi.number().default(3000),
+
+    // Database - production will use cloud database
     DB_HOST: Joi.string().required(),
     DB_PORT: Joi.number().default(3306),
     DB_USERNAME: Joi.string().required(),
     DB_PASSWORD: Joi.string().required(),
     DB_DATABASE: Joi.string().required(),
-    FRONTEND_URL: Joi.string().uri().default('http://localhost:4200'),
+    DB_SSL: Joi.boolean().default(false),  // Enable SSL for cloud databases
+
+    // JWT - stronger secret for production
     JWT_SECRET: Joi.string().min(32).required(),
     JWT_EXPIRES_IN: Joi.string().default('24h'),
 
+    // Frontend URL - production domain
+    FRONTEND_URL: Joi.string().uri().required(),
 
-    // Email configuration
+    // Email - production SMTP service
     SMTP_HOST: Joi.string().required(),
     SMTP_PORT: Joi.number().default(587),
     SMTP_USER: Joi.string().required(),
     SMTP_PASS: Joi.string().required(),
     EMAIL_FROM: Joi.string().email().required(),
-
 }).unknown();
+
+
+// ... rest of validation ...
+
+
+
 
 const { value: env, error } = envSchema.prefs({
     errors: { label: 'key' }
@@ -47,7 +58,9 @@ export const config = {
         username: env.DB_USERNAME,
         password: env.DB_PASSWORD,
         database: env.DB_DATABASE,
+        ssl: env.DB_SSL,  // Add SSL support
     },
+
     frontendUrl: env.FRONTEND_URL,
 
     jwt: {

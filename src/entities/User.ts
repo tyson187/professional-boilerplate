@@ -70,4 +70,8 @@ export class User {
 
     @UpdateDateColumn()
     updatedAt!: Date;
+
+    @Column({ type: 'varchar', length: 20, default: 'user' })
+    role: string = 'user';
+
 }

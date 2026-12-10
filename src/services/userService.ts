@@ -24,6 +24,7 @@ export class UserService {
                 id: true,
                 name: true,
                 email: true,
+                role: true,
                 isActive: true,
                 age: true,
                 createdAt: true,
@@ -42,6 +43,7 @@ export class UserService {
                 id: true,
                 name: true,
                 email: true,
+                role: true,
                 isActive: true,
                 age: true,
                 createdAt: true,
@@ -60,7 +62,8 @@ export class UserService {
         name: string;
         email: string;
         password: string;
-        age?: number
+        role?: string;
+        age?: number;
     }): Promise<User> {
         const existing = await userRepository.findOne({
             where: { email: data.email }
@@ -74,6 +77,8 @@ export class UserService {
 
         const user = userRepository.create({
             ...data,
+            role: data.role ?? 'user',
+            isVerified: true,
             password: hashedPassword,
         });
 

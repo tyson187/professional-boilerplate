@@ -20,8 +20,8 @@ interface LoginInput {
 interface TokenPayload {
     userId: number;
     email: string;
+    role?: string;
 }
-
 
 interface AuthResponse {
     token: string;
@@ -29,6 +29,7 @@ interface AuthResponse {
         id: number;
         email: string;
         name: string;
+        role?: string;
     };
 }
 
@@ -48,6 +49,7 @@ export class AuthService {
                 id: true,
                 email: true,
                 name: true,
+                role: true,
                 password: true,
                 isActive: true,
                 isVerified: true,
@@ -91,6 +93,7 @@ export class AuthService {
         const tokenPayload: TokenPayload = {
             userId: user.id,
             email: user.email,
+            role: user.role,
         };
 
 
@@ -109,6 +112,7 @@ export class AuthService {
                 id: user.id,
                 email: user.email,
                 name: user.name,
+                role: user.role,
             },
         };
     }
@@ -146,6 +150,7 @@ export class AuthService {
                 id: true,
                 email: true,
                 name: true,
+                role: true,
                 isActive: true,
                 createdAt: true,
             },
