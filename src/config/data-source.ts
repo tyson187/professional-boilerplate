@@ -15,7 +15,7 @@ export const AppDataSource = new DataSource({
     // SSL for cloud databases
     ssl: config.db.ssl ? { rejectUnauthorized: false } : undefined,
 
-    entities: [User],
+    entities: [User, Task],
 
     // CRITICAL: Never use synchronize in production!
     synchronize: false,
